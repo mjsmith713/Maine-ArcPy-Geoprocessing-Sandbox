@@ -12,13 +12,12 @@ A modular suite of **ArcPy** automation scripts (`EPSG:26919` / NAD83 UTM Zone 1
    * Executes multi-ring proximity buffering (`250m` DWA buffers; `50m` MaineDOT public road and railroad disturbance buffers) followed by iterative `arcpy.analysis.Erase` operations to isolate undisturbed winter deer habitat cores.
 
 3. **`scenario_3_dam_barriers.py` — Brook Trout Aquatic Barrier Selection & Metrology QA**
+      * Executes a spatial containment join (`arcpy.analysis.SpatialJoin`, `match_option="CONTAINS"`) aggregating Maine dam counts (`Join_Count`) onto township boundaries (`Maine_Townships`), filters high-density municipalities via `arcpy.da.SearchCursor`, appends a `DAM_RISK` schema column (`AddField`), and classifies each township (`HIGH` vs. `LOW`)
 
-4. **`scenario_4_habitat_intersect.py` — Wildlife Habitat Intersection & Spatial Overlap Modeling**
+5. **`scenario_4_habitat_intersect.py` — Wildlife Habitat Intersection & Spatial Overlap Modeling**
    * Executes polygon overlay intersections (`arcpy.analysis.Intersect`) across Maine wildlife habitat and land-use boundaries (`EPSG:26919`) to isolate critical habitat overlap zones and quantify affected acreage.
 
-5. **`scenario_5_township_join.py` — Township Infrastructure Aggregation & Cursor Classification**
-   * Executes a spatial containment join (`arcpy.analysis.SpatialJoin`, `match_option="CONTAINS"`) aggregating Maine dam counts (`Join_Count`) onto township boundaries (`Maine_Townships`), filters high-density municipalities via `arcpy.da.SearchCursor`, appends a `DAM_RISK` schema column (`AddField`), and classifies each township (`HIGH` vs. `LOW`)
-     
+6. **`scenario_5_township_join.py` — Township Infrastructure Aggregation & Cursor Classification**
    * Executes a spatial containment join (`arcpy.analysis.SpatialJoin`, `match_option="CONTAINS"`) aggregating Maine dam counts (`Join_Count`) onto township boundaries (`Maine_Townships`), filters high-density municipalities via `arcpy.da.SearchCursor`, appends a `DAM_RISK` schema column (`AddField`), and classifies each township (`HIGH` vs. `LOW`) using `arcpy.da.UpdateCursor`.
 
    * Performs spatial proximity queries (`SelectLayerByLocation`) on Maine dam infrastructure, exports priority brook trout barrier features, and executes automated `arcpy.Describe` geometry, CRS (`EPSG:26919`), and bounding-extent QA validation checks.
