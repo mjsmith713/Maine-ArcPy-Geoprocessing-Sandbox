@@ -1,0 +1,4 @@
+raw_shapefiles/
+outputs/
+*.gdb/
+*.gpkg
