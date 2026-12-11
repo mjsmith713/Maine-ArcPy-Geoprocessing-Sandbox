@@ -16,8 +16,16 @@ with arcpy.da.SearchCursor("Townships_With_Dams",["TOWN","Join_Count"]) as curso
 arcpy.management.AddField("Townships_With_Dams", "DAM_RISK", "TEXT", field_length = 10)
 with arcpy.da.UpdateCursor("Townships_With_Dams",["Join_Count","DAM_RISK"]) as cursor:
    for row in cursor:
-    if row[0] >5:
-        row[1] = "HIGH" 
-    else:
-        row[1] = "LOW"
-    cursor.updateRow(row)
+        if row[0] >5:
+            row[1] = "HIGH" 
+        else:
+            row[1] = "LOW"
+        cursor.updateRow(row)
+# Phase 4: Inline Metrology QA & QGIS Export
+town_count = arcpy.management.GetCount("Townships_With_Dams")
+print("Maine Townships Elevated:", town_count)
+desc = arcpy.Describe("Townships_With_Dams")
+print("QA Geometry & CRS:", desc.shapeType, desc.spatialReference.name)
+print("QA Extent Min", desc.extent.XMin, desc.extent.YMin)
+arcpy.conversion.ExportFeature("Townships_With_Dams", r"S:/Maine_ArcPy_Sandbox/outputs/Townships_With_Dams.gpkg")
+
